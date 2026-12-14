@@ -5,7 +5,7 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지병훈 · DevOps · Platform Engineer</title>
-<meta name="description" content="지병훈, 6년 차 DevOps · Platform Engineer. 반복되는 작업은 자동화하고, 사람이 판단할 일은 절차로 정리합니다. EKS 무중단 업그레이드, Rancher 멀티 클러스터, ChatOps, 폐쇄망 Kubernetes 구축.">
+<meta name="description" content="지병훈, 6년 차 DevOps · Platform Engineer. 반복되는 작업은 자동화하고, 사람이 판단할 일은 절차로 정리합니다. Rancher 멀티 클러스터, ChatOps, 폐쇄망 Kubernetes 구축.">
 <meta name="author" content="지병훈">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
@@ -104,7 +104,7 @@
     </div>
 
     <dl class="metrics" aria-label="주요 성과">
-      <div class="metric"><dt class="num"><svg class="ic mi" aria-hidden="true"><use href="#i-upgrade"/></svg>10<small>여 개</small></dt><dd class="lbl">운영 EKS 무중단 업그레이드<span class="ctx">1.29 → 1.32 · 파트 표준 절차서 <a class="mlink" href="#p09" aria-label="관련 프로젝트 보기: 운영 EKS 업그레이드">#09 →</a></span></dd></div>
+      <div class="metric"><dt class="num"><svg class="ic mi" aria-hidden="true"><use href="#i-upgrade"/></svg><small>약 </small>30<small>분</small><span class="arr">→</span><small>약 </small>5<small>분</small></dt><dd class="lbl">DEV 배포 요청부터 반영까지<span class="ctx">Teams 챗봇 · ArgoCD GitOps <a class="mlink" href="#p07" aria-label="관련 프로젝트 보기: ArgoCD GitOps와 ChatOps">#07 →</a></span></dd></div>
       <div class="metric"><dt class="num"><svg class="ic mi" aria-hidden="true"><use href="#i-airgap"/></svg>3<small>곳</small></dt><dd class="lbl">증권사·공공기관 폐쇄망 Kubernetes<span class="ctx">같은 절차 적용 <a class="mlink" href="#p14" aria-label="관련 프로젝트 보기: 폐쇄망 빌드 플랫폼">#14 →</a></span></dd></div>
       <div class="metric"><dt class="num"><svg class="ic mi" aria-hidden="true"><use href="#i-clock"/></svg>1<small>시간</small><span class="arr">→</span>3<small>분</small></dt><dd class="lbl">입퇴사 1건당 계정 작업 · MFA 7개 → 1개<span class="ctx">Keycloak SSO · AWS 7개 계정 <a class="mlink" href="#p12" aria-label="관련 프로젝트 보기: Keycloak SSO">#12 →</a></span></dd></div>
       <div class="metric wide"><dt class="num"><svg class="ic mi" aria-hidden="true"><use href="#i-clusters"/></svg><small>약 </small>3<small>일</small><span class="arr">→</span><small>약 </small>1<small>일</small></dt><dd class="lbl">신규 고객사 환경 구성<span class="ctx">Terraform 모듈 · 고객사 4곳 <a class="mlink" href="#p05" aria-label="관련 프로젝트 보기: Terraform 모듈">#05 →</a></span></dd></div>
@@ -124,7 +124,7 @@
     </div>
     <div class="principles">
       <article class="pr spot rv"><span class="k">01</span><h3>반복되면 도구로</h3><p>메신저로 받아 손으로 처리하던 배포 요청을 Teams 챗봇과 ArgoCD로 옮겼습니다. 클라우드 다섯 곳의 콘솔에서 하나씩 만들던 고객 환경도 Terraform 코드와 Jenkins로 같은 절차를 거쳐 만들어집니다.</p></article>
-      <article class="pr spot rv d1"><span class="k">02</span><h3>바꾸기 전에 복구할 길부터</h3><p>EKS는 한 번 올린 버전을 되돌릴 수 없습니다. 그래서 사라지는 API와 애드온 호환성을 먼저 확인하고, Velero로 백업하고, 스테이징에서 리허설한 뒤에 한 버전씩 올렸습니다.</p></article>
+      <article class="pr spot rv d1"><span class="k">02</span><h3>바꾸기 전에 복구할 길부터</h3><p>EKS는 한 번 올린 버전을 되돌릴 수 없습니다. 그래서 애드온 호환성을 먼저 확인하고, Velero로 리소스를 S3에 백업해 둔 뒤에 한 버전씩 올렸습니다.</p></article>
       <article class="pr spot rv d2"><span class="k">03</span><h3>현장에 들어가기 전에 범위부터</h3><p>공공기관 IDC는 현장 작업 시간이 제한되어 있습니다. 체크리스트와 작업계획서로 고객과 작업 범위, 시간을 미리 확정한 뒤 현장에 들어갔습니다.</p></article>
       <article class="pr spot rv d3"><span class="k">04</span><h3>검증은 기준부터</h3><p>이미지 개수만 세던 검증이 시스템 이미지가 빠진 빌드를 통과시킨 뒤로, 이미지마다 태그와 레이어까지 확인하게 바꿨습니다. 현장 설치는 서버와 패키지의 CPU 아키텍처가 다르면 서버 설정을 건드리기 전에 멈춥니다.</p></article>
     </div>
@@ -177,10 +177,11 @@
       </li>
       <li class="tl-item rv">
         <div class="when">2024.11 – 2025.04<b>Kubernetes 운영</b></div>
-        <div><h3>애커튼테크놀로지서비스</h3><p class="role">정규직 · SK 계열사 파견</p><p class="ctx">AWS EKS · Azure AKS 운영</p></div>
+        <div><h3>애커튼테크놀로지서비스</h3><p class="role">정규직 · SK 계열사 파견</p><p class="ctx">AWS EKS 운영</p></div>
         <ul>
-          <li>운영 EKS 10여 개를 서비스 중단 없이 <strong>1.29에서 1.32</strong>로 업그레이드했고, 이 작업 절차는 SK C&amp;C 파트의 표준 절차서가 됐습니다.</li>
-          <li>AKS와 EKS 모두에 Velero로 PV를 포함한 리소스 백업을 적용했습니다. 임계값을 넘으면 Slack과 Teams로 알람이 가도록 하고, Grafana 대시보드 하나에 AKS와 EKS를 함께 모았습니다.</li>
+          <li>운영 EKS 2개를 <strong>1.29에서 1.32</strong>로 업그레이드했습니다. 서비스 중단 시간을 두고 진행했습니다.</li>
+          <li>EKS에 Velero를 적용해 리소스를 S3에 백업했습니다.</li>
+          <li>폐쇄망 Windows PC에서 업무 환경을 바로 만들 수 있게 WSL과 Windows 패키지를 미리 받아 설치하는 배치 파일을 만들었습니다.</li>
         </ul>
       </li>
       <li class="tl-item rv">
@@ -296,25 +297,25 @@
         </div>
       </details></li>
       <li class="lg-row" id="p09" data-co="ats"><details>
-        <summary><span class="lg-no mono">#09</span><span class="lg-when mono">2025.03 – 04</span><span class="lg-title">운영 EKS 10여 개 무중단 업그레이드 (1.29 → 1.32)<em class="lg-pin">대표</em></span><span class="lg-co mono">ATS</span><span class="lg-car" aria-hidden="true">+</span></summary>
+        <summary><span class="lg-no mono">#09</span><span class="lg-when mono">2025.03 – 04</span><span class="lg-title">운영 EKS 2개 버전 업그레이드 (1.29 → 1.32)</span><span class="lg-co mono">ATS</span><span class="lg-car" aria-hidden="true">+</span></summary>
         <div class="lg-body">
           <dl>
-            <div><dt>배경</dt><dd>SK 그룹사 서비스가 올라간 운영 EKS 클러스터 10여 개가 1.29 버전에 머물러 있었습니다. EKS 컨트롤 플레인은 한 번에 한 버전씩만 올릴 수 있고 되돌릴 수 없어, 준비를 모두 마친 뒤 작업하는 순서로 진행했습니다.</dd></div>
-            <div><dt>한 일</dt><dd><ul><li>1.32까지 없어지는 Deprecated API를 Helm 차트와 매니페스트에서 찾아 업그레이드 전에 수정 목록을 정리했습니다.</li><li>CNI, CoreDNS, CSI, Ingress Controller 같은 애드온의 새 버전 호환성을 확인하고, 먼저 올려야 하는 애드온은 컨트롤 플레인보다 앞서 올렸습니다.</li><li>Velero 백업을 새 클러스터에 복원하는 DR 경로를 미리 준비하고 테스트로 복원해 확인했습니다. 운영과 같은 구성의 스테이징 클러스터에서 전체 절차를 먼저 실행해 봤습니다.</li><li>컨트롤 플레인은 eksctl로 한 버전씩 차례로 1.32까지 올렸습니다. 노드는 PDB를 조정한 뒤 새 버전 노드 그룹을 만들고, 기존 노드를 하나씩 drain해 파드를 옮겨 교체했습니다.</li><li>작업 후에는 서비스 상태를 확인하고 CPU, 메모리, 응답 시간을 작업 전과 비교했습니다. 사전 분석부터 사후 검증까지의 절차를 표준 절차서로 정리했습니다.</li></ul></dd></div>
-            <div><dt>결과</dt><dd>서비스 중단 없이 10여 개 클러스터를 1.32까지 올렸고, 이 작업 절차는 SK C&amp;C 파트의 표준 절차서가 됐습니다.</dd></div>
+            <div><dt>배경</dt><dd>SK 그룹사 서비스가 올라간 운영 EKS 클러스터 2개가 1.29 버전에 머물러 있었습니다. EKS 컨트롤 플레인은 한 번에 한 버전씩만 올릴 수 있고 되돌릴 수 없습니다.</dd></div>
+            <div><dt>한 일</dt><dd><ul><li>CNI, CoreDNS, kube-proxy, CSI, Ingress Controller 같은 애드온의 새 버전 호환성을 확인했습니다.</li><li>Velero로 리소스를 S3에 백업해 두었습니다.</li><li>컨트롤 플레인은 한 버전씩 차례로 1.32까지 올렸습니다. 노드는 새 버전 노드 그룹을 만들고 기존 노드를 drain한 뒤 기존 그룹을 지웠습니다.</li><li>서비스 중단 시간을 두고 진행했습니다.</li></ul></dd></div>
+            <div><dt>결과</dt><dd>운영 EKS 2개를 1.32로 올렸습니다.</dd></div>
           </dl>
-          <div class="tags"><span>AWS EKS</span><span>eksctl</span><span>Velero</span><span>Helm</span><span>Grafana</span></div>
+          <div class="tags"><span>AWS EKS</span><span>Velero</span><span>S3</span></div>
         </div>
       </details></li>
       <li class="lg-row" id="p08" data-co="ats"><details>
-        <summary><span class="lg-no mono">#08</span><span class="lg-when mono">2024.11 – 25.02</span><span class="lg-title">Velero 백업·복구 및 모니터링 표준화</span><span class="lg-co mono">ATS</span><span class="lg-car" aria-hidden="true">+</span></summary>
+        <summary><span class="lg-no mono">#08</span><span class="lg-when mono">2024.11 – 25.02</span><span class="lg-title">Velero 백업과 폐쇄망 업무 환경 배치 파일</span><span class="lg-co mono">ATS</span><span class="lg-car" aria-hidden="true">+</span></summary>
         <div class="lg-body">
           <dl>
-            <div><dt>배경</dt><dd>SK 그룹사 EKS와 AKS를 운영했는데, 기존 백업은 노드 디스크 스냅샷뿐이라 Kubernetes 리소스를 복구할 수 없었고, AKS와 EKS는 관제도 따로 하고 있었습니다.</dd></div>
-            <div><dt>한 일</dt><dd><ul><li>AKS와 EKS 모두에 Velero를 적용해 PV를 포함한 리소스를 S3에 백업하고, 클러스터 전체와 네임스페이스 단위로 주기적인 백업 정책을 정했습니다.</li><li>Prometheus와 Alertmanager로 임계값을 넘으면 Slack과 Teams로 알람이 가도록 설정하고, Grafana 대시보드 하나에 AKS와 EKS를 함께 모았습니다.</li></ul></dd></div>
-            <div><dt>결과</dt><dd>클러스터 단위로 복구할 수 있는 경로가 생겼고, 이후 EKS 업그레이드(#09) 때 이 경로를 활용했습니다.</dd></div>
+            <div><dt>배경</dt><dd>EKS의 기존 백업은 노드 디스크 스냅샷뿐이라 Kubernetes 리소스 단위로 복구할 수 없었습니다. 또 폐쇄망 PC에서는 업무 도구를 인터넷으로 내려받을 수 없었습니다.</dd></div>
+            <div><dt>한 일</dt><dd><ul><li>EKS에 Velero를 적용해 리소스를 S3에 백업했습니다.</li><li>WSL과 Windows 패키지를 미리 내려받아 두고, 폐쇄망 Windows PC에서 바로 설치하는 배치 파일을 만들었습니다.</li></ul></dd></div>
+            <div><dt>결과</dt><dd>Kubernetes 리소스를 S3 백업에서 복구할 수 있는 경로가 생겼고, 이후 EKS 업그레이드(#09) 전에도 이 백업을 받아 두었습니다. 폐쇄망 Windows PC에서 업무 환경을 바로 만들 수 있게 됐습니다.</dd></div>
           </dl>
-          <div class="tags"><span>Velero</span><span>Prometheus</span><span>Alertmanager</span><span>Grafana</span><span>EKS</span><span>AKS</span></div>
+          <div class="tags"><span>Velero</span><span>EKS</span><span>S3</span><span>WSL</span><span>Batch</span></div>
         </div>
       </details></li>
       <li class="lg-row" id="p07" data-co="posicube"><details>
@@ -410,7 +411,7 @@
         <div class="eyebrow">Operations · Readiness <span>장애가 나기 전에</span></div>
         <h3 id="i2">장애 대응 체계로 갖춰 둔 것</h3>
         <dl class="inc-rows">
-          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-prevent"/></svg><span>복구 경로</span></dt><dd>AKS와 EKS에 Velero로 PV를 포함한 주기 백업을 적용했습니다. 되돌릴 수 없는 EKS 업그레이드는 이 백업을 새 클러스터에 복원하는 경로를 먼저 준비하고 테스트로 복원해 확인한 뒤 진행했습니다.</dd></div>
+          <div><dt><svg class="ic" aria-hidden="true"><use href="#i-prevent"/></svg><span>복구 경로</span></dt><dd>EKS에 Velero를 적용해 리소스를 S3에 백업했습니다. 되돌릴 수 없는 EKS 업그레이드 전에도 이 백업을 받아 두었습니다.</dd></div>
           <div><dt><svg class="ic" aria-hidden="true"><use href="#i-symptom"/></svg><span>알람</span></dt><dd>컨테이너 재시작, CPU 90% 이상, 로그와 메트릭 수집 실패를 알람 조건으로 정하고, Alertmanager로 같은 알람을 묶어 심각한 알람만 Teams로 보냈습니다. 새 EC2는 따로 등록하지 않아도 모니터링됩니다.</dd></div>
           <div><dt><svg class="ic" aria-hidden="true"><use href="#i-fix"/></svg><span>실패해도 안전</span></dt><dd>폐쇄망 설치 스크립트는 중간에 실패하면 처음부터 다시 하지 않고 실패한 단계부터 이어서 실행합니다. 서버와 패키지의 CPU 아키텍처가 다르면 서버 설정을 건드리기 전에 설치를 멈춥니다.</dd></div>
           <div><dt><svg class="ic" aria-hidden="true"><use href="#i-cause"/></svg><span>문서</span></dt><dd>클러스터, 노드, 파드, 네트워크, 스토리지, 관측 증상별 장애 대응 문서를 팀 위키에 모아 장애 때 팀이 한곳에서 찾게 됐습니다.</dd></div>
